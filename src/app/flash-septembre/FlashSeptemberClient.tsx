@@ -306,10 +306,10 @@ export default function FlashSeptemberClient({ items }: { items: SeptemberFlash[
         <div className={styles.heroOverlay} data-page-hero-overlay aria-hidden="true" />
         <div className={styles.heroVeil} data-page-hero-veil aria-hidden="true" />
         <div className={styles.heroContent} data-page-hero-content>
-          <p className={styles.eyebrow} data-page-brand-sub>BLACK FRIDAY 2026</p>
+          <p className={styles.eyebrow} data-page-brand-sub>OFFRE SPÉCIALE 2026</p>
           <div className={styles.heroCopy} data-page-hero-copy>
-            <h1 className={styles.heroTitle} id="september-title" data-page-title>JOURNÉES FLASHS</h1>
-            <p className={styles.heroIntro} data-page-intro>Choisis tes flashs Black Friday et réserve ta séance.</p>
+            <h1 className={styles.heroTitle} id="flash-title" data-page-title><span>JOURNÉES FLASHS</span><span>BLACK FRIDAY</span></h1>
+            <p className={styles.heroIntro} data-page-intro>Choisis tes flashs de septembre et réserve ta séance.</p>
             <div className={styles.priceSummary} aria-label="Tarifs des journées flashs">
               <div className={styles.priceItem}><strong className={styles.priceAmount}>60 €</strong><span className={styles.priceLabel}>par flash<small>pour 1 ou 2 flashs</small></span></div>
               <div className={styles.priceItem}><strong className={styles.priceAmount}>50 €</strong><span className={styles.priceLabel}>par flash<small>dès 3 flashs sélectionnés</small></span></div>
