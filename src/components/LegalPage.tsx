@@ -61,7 +61,7 @@ export default function LegalPage({
           <Link href="/mentions-legales">Mentions légales</Link>
           <Link href="/politique-confidentialite">Confidentialité</Link>
           <Link href="/cookies">Cookies</Link>
-          <Link href="/cgv/flash-septembre">CGV Flash Septembre</Link>
+          <Link href="/cgv/flash-septembre">CGV Journées Flashs</Link>
         </div>
       </div>
     </main>

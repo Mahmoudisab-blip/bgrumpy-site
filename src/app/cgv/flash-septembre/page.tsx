@@ -2,24 +2,25 @@ import type { Metadata } from "next";
 import LegalPage, { LegalSection } from "@/src/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "CGV Flash Septembre 2026 | B.Grumpy Tattoo",
-  description: "Conditions de réservation et de paiement de l’opération Flash Septembre 2026.",
+  title: "CGV Journées Flashs Black Friday 2026 | B.Grumpy Tattoo",
+  description: "Conditions de réservation et de paiement de l’opération Black Friday 2026.",
 };
 
 export default function FlashSeptemberTermsPage() {
   return (
     <LegalPage
       eyebrow="Réservation"
-      title="CGV Flash Septembre 2026"
-      intro="Les conditions applicables aux réservations de flashs et de flashs personnalisés pendant l’opération de septembre 2026."
+      title="CGV Journées Flashs Black Friday 2026"
+      intro="Les conditions applicables aux réservations de flashs et de flashs personnalisés pendant l’opération Black Friday 2026."
+      updatedAt="27 novembre 2026"
     >
       <LegalSection title="1. Offre et période">
         <p>
-          L’opération est valable pendant le mois de septembre 2026, dans la limite des créneaux disponibles. Elle est proposée par B.GRUMPY, shop privé en maison à Villiers-sur-Morin (77580). L’adresse exacte est communiquée par le shop après la prise de rendez-vous.
+          L’offre Black Friday 2026 s’applique aux réservations passées via cette page, dans la limite des créneaux disponibles. Elle est proposée par B.GRUMPY, shop privé en maison à Villiers-sur-Morin (77580). L’adresse exacte est communiquée par le shop après la prise de rendez-vous.
         </p>
         <ul>
-          <li>1 ou 2 flashs sélectionnés : 70 € par flash.</li>
-          <li>À partir de 3 flashs sélectionnés : tous les flashs sélectionnés passent à 60 € chacun.</li>
+          <li>1 ou 2 flashs sélectionnés : 60 € par flash.</li>
+          <li>À partir de 3 flashs sélectionnés : tous les flashs sélectionnés passent à 50 € chacun.</li>
           <li>Les flashs personnalisés sont soumis à validation du shop avant le rendez-vous et suivent le même tarif selon la quantité totale sélectionnée.</li>
         </ul>
       </LegalSection>
@@ -38,7 +39,7 @@ export default function FlashSeptemberTermsPage() {
 
       <LegalSection title="3. Compte et informations client">
         <p>
-          La création d’un compte client et la connexion sont obligatoires pour confirmer une réservation Flash Septembre. Lorsque le client est déjà connecté, les informations enregistrées dans son compte sont reprises dans la demande afin d’éviter de les saisir à nouveau. Le client doit les vérifier et les corriger si nécessaire.
+          La création d’un compte client et la connexion sont obligatoires pour confirmer une réservation Journées Flashs Black Friday. Lorsque le client est déjà connecté, les informations enregistrées dans son compte sont reprises dans la demande afin d’éviter de les saisir à nouveau. Le client doit les vérifier et les corriger si nécessaire.
         </p>
         <p>Aucun calendrier de rendez-vous n’est proposé en ligne et aucune date n’est choisie au moment du paiement.</p>
       </LegalSection>
@@ -57,10 +58,10 @@ export default function FlashSeptemberTermsPage() {
           L’acompte est de 20 € par flash sélectionné, y compris pour les flashs personnalisés après validation. Le prix total et le reste à payer sont calculés automatiquement avant le paiement.
         </p>
         <ul>
-          <li>1 flash : total 70 €, acompte 20 €, reste 50 €.</li>
-          <li>2 flashs : total 140 €, acompte 40 €, reste 100 €.</li>
-          <li>3 flashs : total 180 €, acompte 60 €, reste 120 €.</li>
-          <li>4 flashs : total 240 €, acompte 80 €, reste 160 €.</li>
+          <li>1 flash : total 60 €, acompte 20 €, reste 40 €.</li>
+          <li>2 flashs : total 120 €, acompte 40 €, reste 80 €.</li>
+          <li>3 flashs : total 150 €, acompte 60 €, reste 90 €.</li>
+          <li>4 flashs : total 200 €, acompte 80 €, reste 120 €.</li>
         </ul>
         <p>Le reste à payer est réglé au rendez-vous, selon les modalités communiquées par le shop.</p>
       </LegalSection>

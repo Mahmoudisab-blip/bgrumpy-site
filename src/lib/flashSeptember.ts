@@ -1,5 +1,5 @@
 export const FLASH_SEPTEMBER_STATUS = "Acompte payé — date à confirmer";
-export const FLASH_SEPTEMBER_TERMS_VERSION = "flash-septembre-2026-v3";
+export const FLASH_SEPTEMBER_TERMS_VERSION = "flash-black-friday-2026-v1";
 export const FLASH_SEPTEMBER_CUSTOM_ID_PREFIX = "flash-septembre-perso-";
 export const FLASH_SEPTEMBER_MAX_CUSTOM_FLASHES = 20;
 export const FLASH_SEPTEMBER_PAYMENT_PROVIDERS = ["paypal", "paypal_card", "sumup_card"] as const;
@@ -186,7 +186,7 @@ export function priceSeptemberSelection(items: SeptemberFlash[]) {
     throw new Error("Un même flash ne peut être sélectionné deux fois.");
   }
   const groupRate = items.length >= 3;
-  const lines = items.map((item) => ({ ...item, price: groupRate ? 6000 : 7000 }));
+  const lines = items.map((item) => ({ ...item, price: groupRate ? 5000 : 6000 }));
   const total = lines.reduce((sum, line) => sum + line.price, 0);
   const deposit = items.length * 2000;
   return { lines, count: items.length, total, deposit, remaining: total - deposit, discount: groupRate ? items.length * 1000 : 0 };

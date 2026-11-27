@@ -91,7 +91,7 @@ export const createFlashSeptemberSumUpCheckout = async ({
       amount: depositCents / 100,
       checkout_reference: bookingId,
       currency: "EUR",
-      description: "Acompte Flash Septembre 2026 — B.Grumpy Tattoo",
+      description: "Acompte Journées Flashs Black Friday 2026 — B.Grumpy Tattoo",
       merchant_code: configuration.merchantCode,
       redirect_url: redirectUrl,
       return_url: returnUrl,

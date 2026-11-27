@@ -149,7 +149,7 @@ export const sendFlashSeptemberPaidEmails = async (booking: FlashSeptemberBookin
   const customIdea = booking.contact.customIdea?.trim();
   const hasCustomFlash = booking.pricing.lines.some((line) => line.custom);
   const groupRateText = booking.pricing.count >= 3
-    ? "Tarif groupe : dès 3 flashs, tous les flashs sont à 60 € chacun."
+    ? "Tarif Black Friday : dès 3 flashs, tous les flashs sont à 50 € chacun."
     : "";
   const pricingText = [
     groupRateText,
@@ -162,9 +162,9 @@ export const sendFlashSeptemberPaidEmails = async (booking: FlashSeptemberBookin
     sendResendEmail({
       to: [studioEmail],
       replyTo: booking.contact.email,
-      subject: `Acompte payé — Flash Septembre — ${customerName}`,
+      subject: `Acompte payé — Journées Flashs Black Friday — ${customerName}`,
       text: [
-        "Réservation Flash Septembre 2026",
+        "Réservation Journées Flashs Black Friday 2026",
         "",
         `Statut : ${FLASH_SEPTEMBER_STATUS}`,
         `Client : ${customerName}`,
@@ -202,7 +202,7 @@ export const sendFlashSeptemberPaidEmails = async (booking: FlashSeptemberBookin
           <ul style="padding-left:20px;margin:0;">${flashsHtml}</ul>
           ${customIdea ? `<p><strong>Idée de flash personnalisé :</strong><br />${escapeHtml(customIdea).replaceAll("\n", "<br />")}</p>` : ""}
           <div style="margin:22px 0;padding:16px;border-radius:14px;background:#f3f0e8;">
-            ${booking.pricing.count >= 3 ? `<p style="margin:0 0 5px;"><strong>Tarif groupe :</strong> dès 3 flashs, tous à 60 € chacun.</p>` : ""}
+            ${booking.pricing.count >= 3 ? `<p style="margin:0 0 5px;"><strong>Tarif Black Friday :</strong> dès 3 flashs, tous à 50 € chacun.</p>` : ""}
             <p style="margin:0 0 5px;"><strong>Total :</strong> ${escapeHtml(formatSeptemberMoney(booking.pricing.total))}</p>
             <p style="margin:0 0 5px;"><strong>Acompte payé :</strong> ${escapeHtml(formatSeptemberMoney(booking.pricing.deposit))}</p>
             <p style="margin:0;"><strong>Reste à payer :</strong> ${escapeHtml(formatSeptemberMoney(booking.pricing.remaining))}</p>
@@ -220,11 +220,11 @@ export const sendFlashSeptemberPaidEmails = async (booking: FlashSeptemberBookin
     }),
     sendResendEmail({
       to: [booking.contact.email],
-      subject: "Confirmation de ton acompte — Flash Septembre 2026",
+      subject: "Confirmation de ton acompte — Journées Flashs Black Friday 2026",
       text: [
         `Bonjour ${booking.contact.firstName},`,
         "",
-        "Ton acompte a bien été reçu pour l'opération Flash Septembre 2026.",
+        "Ton acompte a bien été reçu pour l'opération Journées Flashs Black Friday 2026.",
         "",
         "Flashs réservés :",
         ...flashLines,
@@ -245,13 +245,13 @@ export const sendFlashSeptemberPaidEmails = async (booking: FlashSeptemberBookin
       html: emailShell(
         `Merci ${booking.contact.firstName}`,
         `
-          <p style="margin-top:0;">Ton acompte a bien été reçu pour l'opération <strong>Flash Septembre 2026</strong>.</p>
+          <p style="margin-top:0;">Ton acompte a bien été reçu pour l'opération <strong>Journées Flashs Black Friday 2026</strong>.</p>
           <p><strong>Déclaration d’âge enregistrée :</strong> ${escapeHtml(ageLabel)}<br />Attestation acceptée le : ${escapeHtml(ageDeclarationAt)}${booking.ageStatus === "mineur" ? "<br />Une autorisation écrite du représentant légal doit être fournie avant la séance." : ""}</p>
           <h2 style="font-family:Georgia,serif;font-size:23px;margin:24px 0 12px;">Tes flashs réservés</h2>
           <ul style="padding-left:20px;margin:0;">${flashsHtml}</ul>
           ${customIdea ? `<p><strong>Ton idée de flash personnalisé :</strong><br />${escapeHtml(customIdea).replaceAll("\n", "<br />")}</p>` : ""}
           <div style="margin:22px 0;padding:16px;border-radius:14px;background:#f3f0e8;">
-            ${booking.pricing.count >= 3 ? `<p style="margin:0 0 5px;"><strong>Tarif groupe :</strong> dès 3 flashs, tous à 60 € chacun.</p>` : ""}
+            ${booking.pricing.count >= 3 ? `<p style="margin:0 0 5px;"><strong>Tarif Black Friday :</strong> dès 3 flashs, tous à 50 € chacun.</p>` : ""}
             <p style="margin:0 0 5px;"><strong>Total :</strong> ${escapeHtml(formatSeptemberMoney(booking.pricing.total))}</p>
             <p style="margin:0 0 5px;"><strong>Acompte payé :</strong> ${escapeHtml(formatSeptemberMoney(booking.pricing.deposit))}</p>
             <p style="margin:0;"><strong>Reste à payer au rendez-vous :</strong> ${escapeHtml(formatSeptemberMoney(booking.pricing.remaining))}</p>

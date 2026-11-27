@@ -306,13 +306,13 @@ export default function FlashSeptemberClient({ items }: { items: SeptemberFlash[
         <div className={styles.heroOverlay} data-page-hero-overlay aria-hidden="true" />
         <div className={styles.heroVeil} data-page-hero-veil aria-hidden="true" />
         <div className={styles.heroContent} data-page-hero-content>
-          <p className={styles.eyebrow} data-page-brand-sub>SEPTEMBRE 2026</p>
+          <p className={styles.eyebrow} data-page-brand-sub>BLACK FRIDAY 2026</p>
           <div className={styles.heroCopy} data-page-hero-copy>
             <h1 className={styles.heroTitle} id="september-title" data-page-title>JOURNÉES FLASHS</h1>
-            <p className={styles.heroIntro} data-page-intro>Choisis tes flashs de septembre et réserve ta séance.</p>
+            <p className={styles.heroIntro} data-page-intro>Choisis tes flashs Black Friday et réserve ta séance.</p>
             <div className={styles.priceSummary} aria-label="Tarifs des journées flashs">
-              <div className={styles.priceItem}><strong className={styles.priceAmount}>70 €</strong><span className={styles.priceLabel}>par flash<small>pour 1 ou 2 flashs</small></span></div>
-              <div className={styles.priceItem}><strong className={styles.priceAmount}>60 €</strong><span className={styles.priceLabel}>par flash<small>à partir du 3ᵉ flash</small></span></div>
+              <div className={styles.priceItem}><strong className={styles.priceAmount}>60 €</strong><span className={styles.priceLabel}>par flash<small>pour 1 ou 2 flashs</small></span></div>
+              <div className={styles.priceItem}><strong className={styles.priceAmount}>50 €</strong><span className={styles.priceLabel}>par flash<small>dès 3 flashs sélectionnés</small></span></div>
             </div>
             <a href="#flashs-disponibles" className={styles.heroCta}>RÉSERVER MES FLASHS <ArrowRight size={18} aria-hidden="true" /></a>
           </div>
@@ -324,7 +324,7 @@ export default function FlashSeptemberClient({ items }: { items: SeptemberFlash[
       <div className={styles.conditions}>
         <span>Shop privé en maison à Villiers-sur-Morin</span>
         <span>Date proposée sous 24 à 48 h après paiement</span><span>Adresse exacte communiquée après prise de rendez-vous</span>
-        <span>Offre valable en septembre 2026</span><span>Créneaux limités</span>
+        <span>Offre Black Friday 2026</span><span>Créneaux limités</span>
       </div>
       <article className={`glass-card ${styles.customCard}`}>
         <span className={styles.customIcon}><PencilLine size={26} strokeWidth={1.5} aria-hidden="true" /></span>
@@ -384,14 +384,14 @@ export default function FlashSeptemberClient({ items }: { items: SeptemberFlash[
             {!selection.count ? <div className={styles.empty}><Plus size={26} strokeWidth={1.2} aria-hidden="true" /><p>Choisis tes premiers flashs dans la galerie ou ajoute un flash perso.</p><p>20 € d’acompte par flash.</p></div> : <>
               <ul className={styles.lines}>{selection.lines.map((item) => <li key={item.id}>
                 {item.image && <span className={styles.protectedThumb} data-protected-media onContextMenu={protectFlashImage} onDragStart={protectFlashImage}><Image src={item.image.src} alt="" width={48} height={58} unoptimized draggable={false} onContextMenu={protectFlashImage} onDragStart={protectFlashImage} /></span>}
-                <div><strong>{item.reference} · {item.title}</strong><small>{selection.count >= 3 ? "Tarif groupe : 60 € chacun" : "Tarif septembre"}</small></div><b>{money(item.price)}</b><button type="button" onClick={() => toggle(item.id)} disabled={busy} aria-label={`Retirer ${item.reference}`}><X size={17} aria-hidden="true" /></button>
+                <div><strong>{item.reference} · {item.title}</strong><small>{selection.count >= 3 ? "Tarif Black Friday : 50 € chacun" : "Tarif Black Friday : 60 € chacun"}</small></div><b>{money(item.price)}</b><button type="button" onClick={() => toggle(item.id)} disabled={busy} aria-label={`Retirer ${item.reference}`}><X size={17} aria-hidden="true" /></button>
               </li>)}</ul>
               <dl className={styles.totals} aria-live="polite" aria-atomic="true">
                 <div>
-                  <dt>{selection.count} flash{selection.count > 1 ? "s" : ""}{selection.count >= 3 && <small>Tarif groupe · 60 € chacun</small>}</dt>
+                  <dt>{selection.count} flash{selection.count > 1 ? "s" : ""}{selection.count >= 3 && <small>Tarif Black Friday · 50 € chacun</small>}</dt>
                   <dd>{money(selection.total)}</dd>
                 </div>
-                {selection.discount > 0 && <div className={styles.savings}><dt>Économie par rapport au tarif 70 €</dt><dd>−{money(selection.discount)}</dd></div>}
+                {selection.discount > 0 && <div className={styles.savings}><dt>Économie par rapport au tarif 60 €</dt><dd>−{money(selection.discount)}</dd></div>}
                 <div className={styles.total}><dt>Prix total</dt><dd>{money(selection.total)}</dd></div>
                 <div className={styles.deposit}><dt>Acompte à payer<small>{depositDescription}</small></dt><dd>{money(selection.deposit)}</dd></div>
                 <div><dt>Reste à payer</dt><dd>{money(selection.remaining)}</dd></div>

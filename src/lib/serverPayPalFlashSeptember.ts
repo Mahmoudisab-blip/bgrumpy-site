@@ -142,7 +142,7 @@ export const createFlashSeptemberPayPalOrder = async ({
             reference_id: bookingId,
             custom_id: bookingId,
             invoice_id: `FS26-${bookingId.slice(-24)}`,
-            description: "Acompte Flash Septembre 2026 — B.Grumpy Tattoo",
+            description: "Acompte Journées Flashs Black Friday 2026 — B.Grumpy Tattoo",
             amount: {
               currency_code: "EUR",
               value: money(depositCents),

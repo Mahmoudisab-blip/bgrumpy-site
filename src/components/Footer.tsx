@@ -29,7 +29,7 @@ const footerGroups = [
     links: [
       { href: "/flash", label: "Flashs disponibles" },
       { href: "/devis", label: "Demander un devis" },
-      { href: "/cgv/flash-septembre", label: "CGV Flash Septembre" },
+      { href: "/cgv/flash-septembre", label: "CGV Journées Flashs" },
     ],
   },
   {

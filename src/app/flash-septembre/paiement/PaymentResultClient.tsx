@@ -97,7 +97,7 @@ export default function PaymentResultClient({
         <section className={`glass-card ${styles.paymentCard}`}>
           <p className={styles.eyebrow}>Lien incomplet</p>
           <h1>Impossible de retrouver la réservation</h1>
-          <p>Retourne à la page Flash Septembre pour recommencer la sélection.</p>
+          <p>Retourne à la page Journées Flashs Black Friday pour recommencer la sélection.</p>
           <Link href="/flash-septembre" className={`btn btn-primary ${styles.primary}`}>Retour aux flashs</Link>
         </section>
       </main>
@@ -154,7 +154,7 @@ export default function PaymentResultClient({
         <p className={styles.dateNote}>L’acompte est non remboursable en cas d’annulation définitive de ta part. En cas de report avec une nouvelle date convenue, il est conservé et déduit du rendez-vous reporté. Si un flash personnalisé n’est pas validé, tu peux proposer un autre projet ou demander le remboursement de l’acompte correspondant. <Link href="/cgv/flash-septembre">Consulter les conditions de réservation</Link>.</p>
         {confirmation?.emailSent ? <p className={styles.emailSuccess}><Mail size={17} aria-hidden="true" /> Un email récapitulatif vient de t&apos;être envoyé.</p> : <p className={styles.emailWarning}>Ton acompte est bien enregistré, mais l&apos;email est encore en cours d&apos;envoi. Recharge cette page dans un instant si besoin.</p>}
         <p className={styles.safePayment}><ShieldCheck size={17} aria-hidden="true" /> Paiement vérifié par {paymentLabel}.</p>
-        <Link href="/flash-septembre" className={`btn btn-secondary ${styles.secondary}`}>Retour à Flash Septembre</Link>
+        <Link href="/flash-septembre" className={`btn btn-secondary ${styles.secondary}`}>Retour aux Journées Flashs</Link>
       </section>
     </main>
   );
