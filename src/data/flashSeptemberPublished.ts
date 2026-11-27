@@ -9,7 +9,7 @@ import { flashSeptemberNewUploadMetadataBySlot } from "./flashSeptemberNewUpload
 export const FLASH_SEPTEMBER_PUBLISHED_FLASH_COUNT = 381;
 export const FLASH_SEPTEMBER_LEGACY_FLASH_COUNT = Object.keys(flashSeptemberMetadataBySlot).length;
 export const FLASH_SEPTEMBER_METADATA_VERSION = 3;
-export const FLASH_SEPTEMBER_ASSET_VERSION = "2026-11-27-upload-2";
+export const FLASH_SEPTEMBER_ASSET_VERSION = "2026-11-27-upload-3";
 export const FLASH_SEPTEMBER_RETIRED_FLASH_IDS = ["flash-septembre-339", "flash-septembre-108"] as const;
 
 export const flashSeptemberPublishedFlashs: SeptemberFlash[] = Array.from(
@@ -19,8 +19,7 @@ export const flashSeptemberPublishedFlashs: SeptemberFlash[] = Array.from(
   (slot) => {
     const index = slot - 1;
     const reference = `F${String(index + 1).padStart(3, "0")}`;
-    const extension = index + 1 <= 361 ? "png" : "jpg";
-    const file = `flash-${String(index + 1).padStart(3, "0")}.${extension}`;
+    const file = `flash-${String(index + 1).padStart(3, "0")}.png`;
     const metadata = {
       ...flashSeptemberMetadataBySlot[index + 1],
       ...flashSeptemberAdditionalMetadataBySlot[index + 1],
