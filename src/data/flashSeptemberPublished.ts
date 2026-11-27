@@ -6,10 +6,10 @@ import { flashSeptemberNewUploadMetadataBySlot } from "./flashSeptemberNewUpload
 
 // This catalogue belongs only to the private September flash page. The files
 // are kept separate from the shop's regular /flash catalogue.
-export const FLASH_SEPTEMBER_PUBLISHED_FLASH_COUNT = 371;
+export const FLASH_SEPTEMBER_PUBLISHED_FLASH_COUNT = 381;
 export const FLASH_SEPTEMBER_LEGACY_FLASH_COUNT = Object.keys(flashSeptemberMetadataBySlot).length;
 export const FLASH_SEPTEMBER_METADATA_VERSION = 3;
-export const FLASH_SEPTEMBER_ASSET_VERSION = "2026-11-27-upload-1";
+export const FLASH_SEPTEMBER_ASSET_VERSION = "2026-11-27-upload-2";
 export const FLASH_SEPTEMBER_RETIRED_FLASH_IDS = ["flash-septembre-339", "flash-septembre-108"] as const;
 
 export const flashSeptemberPublishedFlashs: SeptemberFlash[] = Array.from(
