@@ -194,7 +194,7 @@ const completedDevisStorageKey = "bgrumpy-devis-completed";
 
 const septemberFilterGroupLabels: Record<SeptemberFilterGroup, string> = {
   themes: "Thèmes",
-  styles: "Styles",
+  references: "Dessins animés et références",
 };
 
 const emptyAnalytics: StoredAdminAnalytics = {
@@ -1390,11 +1390,12 @@ export default function AdminClient() {
     const storedFlashSeptemberFilters = (() => {
       const stored = readRecord<string[]>(adminFlashSeptemberFiltersStorageKey);
       const defaults = createSeptemberFilterOptions();
+      if (!Array.isArray(stored.references)) return defaults;
 
       return normalizeAdminState({
         flashSeptemberFilters: {
           themes: stored.themes || defaults.themes,
-          styles: stored.styles || defaults.styles,
+          references: stored.references,
         },
       }).flashSeptemberFilters satisfies SeptemberFilterOptions;
     })();
@@ -3764,6 +3765,7 @@ function SeptemberFlashsSection({
   });
   const categoryOptions = Array.from(new Set([
     ...filterOptions.themes,
+    ...filterOptions.references,
     ...(draft?.categories ?? []),
   ]));
 
@@ -4172,7 +4174,7 @@ function SeptemberFiltersManager({
         </label>
         <label>
           <span>Nouveau filtre</span>
-          <input value={newFilter} onChange={(event) => setNewFilter(event.target.value)} placeholder="Ex. Disney, Avant-bras..." />
+          <input value={newFilter} onChange={(event) => setNewFilter(event.target.value)} placeholder="Ex. Naruto, Nature..." />
         </label>
         <button type="submit"><Plus strokeWidth={1.7} aria-hidden="true" />Ajouter le filtre</button>
       </form>

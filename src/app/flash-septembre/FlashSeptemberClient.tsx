@@ -12,6 +12,7 @@ import {
   getSeptemberFlashCategories,
   getSeptemberCustomFlash,
   priceSeptemberSelection,
+  type SeptemberFilterOptions,
   type SeptemberPaymentProvider,
   type SeptemberFlash,
 } from "@/src/lib/flashSeptember";
@@ -31,6 +32,45 @@ type AgeStatus = "" | "majeur" | "mineur";
 
 const pendingSelectionStorageKey = "bgrumpy-flash-september-pending-selection";
 
+const normalizeFilterValue = (value: string) => value
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLocaleLowerCase("fr-FR")
+  .replace(/[^a-z0-9]+/g, " ")
+  .trim();
+
+const hasFlashPhrase = (item: SeptemberFlash) => {
+  const categories = (item.categories ?? []).map(normalizeFilterValue);
+  const phraseText = [item.title, item.description ?? "", ...(item.searchTerms ?? [])]
+    .map(normalizeFilterValue)
+    .join(" ");
+
+  return categories.includes("texte")
+    || normalizeFilterValue(item.origin ?? "").includes("lettrage")
+    || /\b(citation|lettrage|phrase|texte)\b/.test(phraseText);
+};
+
+const hasFlashFlower = (item: SeptemberFlash) =>
+  (item.categories ?? []).some((category) => normalizeFilterValue(category) === "fleurs");
+
+const hasFlashCharacter = (item: SeptemberFlash) =>
+  (item.categories ?? []).some((category) => ["personnage", "portrait", "cartoon", "anime girl"]
+    .includes(normalizeFilterValue(category)));
+
+const getFlashReferences = (items: SeptemberFlash[], allowedReferences: string[]) => {
+  const allowed = new Set(allowedReferences.map(normalizeFilterValue));
+
+  return Array.from(new Set(items.flatMap((item) => {
+    const origin = item.origin?.trim();
+    const categoryReferences = (item.categories ?? []).filter((category) => allowed.has(normalizeFilterValue(category)));
+
+    return [
+      ...(origin && allowed.has(normalizeFilterValue(origin)) ? [origin] : []),
+      ...categoryReferences,
+    ];
+  }))).sort((first, second) => first.localeCompare(second, "fr", { sensitivity: "base" }));
+};
+
 const protectFlashImage = (event: SyntheticEvent<HTMLElement>) => {
   event.preventDefault();
 };
@@ -42,7 +82,7 @@ const contactValuesFromProfile = (profile: ClientProfile): ContactValues => ({
   phone: profile.telephone.trim(),
 });
 
-export default function FlashSeptemberClient({ items }: { items: SeptemberFlash[] }) {
+export default function FlashSeptemberClient({ items, filterOptions }: { items: SeptemberFlash[]; filterOptions: SeptemberFilterOptions }) {
   const [selected, setSelected] = useState<string[]>([]);
   const [unavailable, setUnavailable] = useState<string[]>([]);
   const [step, setStep] = useState<"selection" | "contact">("selection");
@@ -59,14 +99,31 @@ export default function FlashSeptemberClient({ items }: { items: SeptemberFlash[
   const [legalAccepted, setLegalAccepted] = useState(false);
   const [ageStatus, setAgeStatus] = useState<AgeStatus>("");
   const [ageDeclarationAccepted, setAgeDeclarationAccepted] = useState(false);
+  const [activeFlashKinds, setActiveFlashKinds] = useState<string[]>([]);
+  const [activeReferences, setActiveReferences] = useState<string[]>([]);
+  const [activeThemes, setActiveThemes] = useState<string[]>([]);
   const summary = useRef<HTMLElement>(null);
   const contactForm = useRef<HTMLFormElement>(null);
-  const normalizeSearchValue = (value: string) => value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("fr-FR")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
+  const normalizeSearchValue = normalizeFilterValue;
+  const flashKindFilters = [
+    { id: "phrases", label: "Phrases", matches: hasFlashPhrase },
+    { id: "floral", label: "Floral", matches: hasFlashFlower },
+    { id: "personnages", label: "Personnages", matches: hasFlashCharacter },
+  ].map((filter) => ({
+    ...filter,
+    count: items.filter(filter.matches).length,
+  })).filter((filter) => filter.count > 0);
+  const referenceFilters = getFlashReferences(items, filterOptions.references).map((reference) => ({
+    id: normalizeSearchValue(reference),
+    label: reference,
+    count: items.filter((item) => normalizeSearchValue(item.origin ?? "") === normalizeSearchValue(reference)
+      || (item.categories ?? []).some((category) => normalizeSearchValue(category) === normalizeSearchValue(reference))).length,
+  })).filter((filter) => filter.count > 0);
+  const themeFilters = filterOptions.themes.map((theme) => ({
+    id: normalizeSearchValue(theme),
+    label: theme,
+    count: items.filter((item) => (item.categories ?? []).some((category) => normalizeSearchValue(category) === normalizeSearchValue(theme))).length,
+  })).filter((filter) => filter.count > 0);
   const filteredItems = items.filter((item) => {
     const queryTerms = normalizeSearchValue(query).split(/\s+/).filter(Boolean);
     const searchableText = [
@@ -79,8 +136,24 @@ export default function FlashSeptemberClient({ items }: { items: SeptemberFlash[
       ...(item.categories ?? []),
     ].map(normalizeSearchValue).join(" ");
 
-    return queryTerms.length === 0 || queryTerms.every((term) => searchableText.includes(term));
+    const matchesQuery = queryTerms.length === 0 || queryTerms.every((term) => searchableText.includes(term));
+    const matchesKinds = activeFlashKinds.length === 0 || flashKindFilters
+      .filter((filter) => activeFlashKinds.includes(filter.id))
+      .some((filter) => filter.matches(item));
+    const matchesReferences = activeReferences.length === 0 || activeReferences.some((reference) =>
+      normalizeSearchValue(item.origin ?? "") === reference
+      || (item.categories ?? []).some((category) => normalizeSearchValue(category) === reference),
+    );
+    const matchesThemes = activeThemes.length === 0 || activeThemes.some((theme) =>
+      (item.categories ?? []).some((category) => normalizeSearchValue(category) === theme),
+    );
+
+    return matchesQuery && matchesKinds && matchesReferences && matchesThemes;
   });
+  const hasActiveFilters = activeFlashKinds.length > 0 || activeReferences.length > 0 || activeThemes.length > 0;
+  const toggleFilter = (active: string[], setActive: (next: string[]) => void, id: string) => {
+    setActive(active.includes(id) ? active.filter((entry) => entry !== id) : [...active, id]);
+  };
   const baseSelection = priceSeptemberSelection(selected.flatMap((id) => {
     const item = items.find((flash) => flash.id === id) ?? getSeptemberCustomFlash(id);
     return item ? [item] : [];
@@ -361,6 +434,49 @@ export default function FlashSeptemberClient({ items }: { items: SeptemberFlash[
                   onChange={(event) => setQuery(event.target.value)}
                 />
               </label>
+            </div>
+            <div className={styles.filterSections}>
+              {flashKindFilters.length > 0 && <div className={styles.filterGroup} role="group" aria-label="Motifs">
+                <div className={styles.filterGroupHeading}><strong>Motifs</strong><span>Un ou plusieurs choix</span></div>
+                <div className={styles.filterChips}>
+                  {flashKindFilters.map((filter) => <button
+                    key={filter.id}
+                    type="button"
+                    className={`${styles.filterChip} ${activeFlashKinds.includes(filter.id) ? styles.filterChipActive : ""}`}
+                    aria-pressed={activeFlashKinds.includes(filter.id)}
+                    onClick={() => toggleFilter(activeFlashKinds, setActiveFlashKinds, filter.id)}
+                  >{filter.label}<small>{filter.count}</small></button>)}
+                </div>
+              </div>}
+              {referenceFilters.length > 0 && <details className={styles.filterGroup}>
+                <summary className={styles.filterGroupHeading}><strong>Dessins animés et références</strong><span>{referenceFilters.length} univers</span></summary>
+                <div className={styles.filterChips}>
+                  {referenceFilters.map((filter) => <button
+                    key={filter.id}
+                    type="button"
+                    className={`${styles.filterChip} ${activeReferences.includes(filter.id) ? styles.filterChipActive : ""}`}
+                    aria-pressed={activeReferences.includes(filter.id)}
+                    onClick={() => toggleFilter(activeReferences, setActiveReferences, filter.id)}
+                  >{filter.label}<small>{filter.count}</small></button>)}
+                </div>
+              </details>}
+              {themeFilters.length > 0 && <div className={styles.filterGroup} role="group" aria-label="Thèmes principaux">
+                <div className={styles.filterGroupHeading}><strong>Thèmes</strong><span>Cinq thèmes principaux</span></div>
+                <div className={styles.filterChips}>
+                  {themeFilters.map((filter) => <button
+                    key={filter.id}
+                    type="button"
+                    className={`${styles.filterChip} ${activeThemes.includes(filter.id) ? styles.filterChipActive : ""}`}
+                    aria-pressed={activeThemes.includes(filter.id)}
+                    onClick={() => toggleFilter(activeThemes, setActiveThemes, filter.id)}
+                  >{filter.label}<small>{filter.count}</small></button>)}
+                </div>
+              </div>}
+              {hasActiveFilters && <button type="button" className={styles.clearFilters} onClick={() => {
+                setActiveFlashKinds([]);
+                setActiveReferences([]);
+                setActiveThemes([]);
+              }}>Effacer les filtres</button>}
             </div>
             <p className={styles.filterResultCount} aria-live="polite">{filteredItems.length} résultat{filteredItems.length > 1 ? "s" : ""}</p>
           </section>

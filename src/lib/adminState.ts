@@ -83,12 +83,14 @@ const readStringArray = (value: unknown): string[] => Array.from(new Set(
 const readSeptemberFilterOptions = (value: unknown): ManagedSeptemberFilterOptions => {
   const defaults = createSeptemberFilterOptions();
   const raw = isRecord(value) ? value : {};
-  const themes = Object.prototype.hasOwnProperty.call(raw, "themes") ? readStringArray(raw.themes) : defaults.themes;
-  const styles = Object.prototype.hasOwnProperty.call(raw, "styles") ? readStringArray(raw.styles) : defaults.styles;
+  // Older saved filter settings contained a long, imprecise theme/style list.
+  // Move those settings to the new curated filter set once; new settings use
+  // the `references` key and remain editable by the admin.
+  if (!Object.prototype.hasOwnProperty.call(raw, "references")) return defaults;
 
   return {
-    themes: themes.filter((entry) => entry !== "Gothique"),
-    styles: styles.filter((entry) => !["Whip Shading", "Dotwork", "Blackwork", "Gothique"].includes(entry)),
+    themes: readStringArray(raw.themes).filter((entry) => entry !== "Gothique"),
+    references: readStringArray(raw.references),
   };
 };
 
