@@ -157,6 +157,7 @@ type SeptemberFlashEditDraft = {
   reference: string;
   searchTerms: string;
   size: string;
+  status: NonNullable<ManagedSeptemberFlash["status"]>;
   style: string;
   title: string;
 };
@@ -1063,6 +1064,7 @@ const makeSeptemberFlashEditDraft = (item: ManagedSeptemberFlash): SeptemberFlas
   reference: item.reference,
   searchTerms: (item.searchTerms ?? []).join(", "),
   size: item.size ?? "",
+  status: item.status ?? "Disponible",
   style: item.style ?? "",
   title: item.title,
 });
@@ -1108,6 +1110,7 @@ const makeNewSeptemberFlashDraft = (): SeptemberFlashEditDraft => ({
   reference: "",
   searchTerms: "",
   size: "",
+  status: "Disponible",
   style: "",
   title: "",
 });
@@ -1130,6 +1133,7 @@ const applySeptemberFlashEditDraft = (
     placement: draft.placement.trim() || undefined,
     reference: reference || item.reference,
     size: draft.size.trim() || undefined,
+    status: draft.status,
     style: draft.style.trim() || undefined,
     searchTerms: Array.from(new Set(
       draft.searchTerms
@@ -4064,6 +4068,7 @@ function SeptemberFlashsSection({
                 <div className={styles.flashModalForm}>
                   <label><span>Référence</span><input value={draft.reference} onChange={(event) => updateDraft("reference", event.target.value)} placeholder="F217" /></label>
                   <label><span>Titre</span><input required value={draft.title} onChange={(event) => updateDraft("title", event.target.value)} /></label>
+                  <label><span>Disponibilité</span><select value={draft.status} onChange={(event) => updateDraft("status", event.target.value)}><option value="Disponible">Disponible</option><option value="En demande">En demande</option><option value="Réservé">Réservé</option></select></label>
                   <label className={styles.flashModalWideField}><span>Photo obligatoire pour un nouveau modèle</span><input value={draft.imageSrc} onChange={(event) => updateDraft("imageSrc", event.target.value)} placeholder="Ajoutez une photo ou utilisez le bouton de téléversement" /></label>
                   <label className={styles.flashModalWideField}><span>Téléverser une photo</span><input accept="image/jpeg,image/png,image/webp,image/gif" ref={flashPhotoInputRef} type="file" onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadFlashImage(file); }} /></label>
                   <label><span>Taille</span><input value={draft.size} onChange={(event) => updateDraft("size", event.target.value)} placeholder="Petit, Moyen" /></label>
