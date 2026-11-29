@@ -13,7 +13,10 @@ export default function AppChrome() {
     return null;
   }
 
-  const isFlashSeptemberPath = pathname === "/flash-septembre" || pathname?.startsWith("/flash-septembre/");
+  const isFlashSeptemberPath = pathname === "/journees-flashs"
+    || pathname?.startsWith("/journees-flashs/")
+    || pathname === "/flash-septembre"
+    || pathname?.startsWith("/flash-septembre/");
   const isLegalPath = pathname === "/mentions-legales"
     || pathname === "/politique-confidentialite"
     || pathname === "/cookies"

@@ -1,26 +1,15 @@
-import type { Metadata } from "next";
-import PaymentResultClient from "./PaymentResultClient";
+import { redirect } from "next/navigation";
 
-export const dynamic = "force-dynamic";
-
-export const metadata: Metadata = {
-  title: "Confirmation de l'acompte | B.Grumpy Tattoo",
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
-};
-
-export default async function FlashSeptemberPaymentPage({
+export default async function LegacyFlashSeptemberPaymentPage({
   searchParams,
 }: {
-    searchParams: Promise<{ booking?: string; token?: string; pid?: string; provider?: string; cancelled?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-
-  return (
-    <PaymentResultClient
-      bookingId={params.booking ?? ""}
-      paymentProvider={params.provider === "sumup_card" ? "sumup_card" : params.provider === "paypal_card" ? "paypal_card" : "paypal"}
-      paymentReference={params.token ?? params.pid ?? null}
-      cancelled={params.cancelled === "1"}
-    />
-  );
+  const query = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (Array.isArray(value)) value.forEach((entry) => query.append(key, entry));
+    else if (value !== undefined) query.set(key, value);
+  });
+  redirect(`/journees-flashs/paiement${query.size ? `?${query.toString()}` : ""}`);
 }

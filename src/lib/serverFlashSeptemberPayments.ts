@@ -298,7 +298,7 @@ export const beginFlashSeptemberCheckout = async ({
     legalAcceptedAt: acceptanceAt,
     legalVersion: FLASH_SEPTEMBER_TERMS_VERSION,
   });
-  const paymentPage = new URL("/flash-septembre/paiement", siteOrigin);
+  const paymentPage = new URL("/journees-flashs/paiement", siteOrigin);
   paymentPage.searchParams.set("booking", booking.id);
   paymentPage.searchParams.set("provider", paymentProvider);
   const cancelPage = new URL(paymentPage);

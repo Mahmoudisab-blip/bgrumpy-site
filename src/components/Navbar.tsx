@@ -40,7 +40,10 @@ export default function Navbar() {
   const [unreadMessages, setUnreadMessages] = useState(0);
   const isAdmin = pathname?.startsWith("/admin");
   const isHome = pathname === "/";
-  const isFlashSeptember = pathname === "/flash-septembre" || pathname?.startsWith("/flash-septembre/");
+  const isFlashSeptember = pathname === "/journees-flashs"
+    || pathname?.startsWith("/journees-flashs/")
+    || pathname === "/flash-septembre"
+    || pathname?.startsWith("/flash-septembre/");
   const visibleTabs = isAdmin
     ? [{ ...tabs[0], href: "/admin", label: "Tableau de bord" }, ...tabs.slice(1)]
     : tabs;

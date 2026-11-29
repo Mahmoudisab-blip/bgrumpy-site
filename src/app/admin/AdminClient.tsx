@@ -290,7 +290,7 @@ const clientMirrors: Record<
   },
   flashSeptember: {
     actions: ["Ajouter un modèle", "Modifier le contenu", "Aperçu grand format", "Retirer de la page"],
-    clientRoute: "/flash-septembre",
+    clientRoute: "/journees-flashs",
     data: ["Modèles publiés", "Images", "Titres", "Descriptions", "Réservations"],
     image: "/flash-septembre-hero.png",
     intro: "Gestion dédiée de la page privée Journées Flashs : les changements sont visibles sur cette page uniquement.",
@@ -2321,7 +2321,7 @@ function ClientMirrorPanel({
     flashSeptember: {
       intro: [
         "Catalogue privé de la page Journées Flashs.",
-        "Ajoute, modifie ou retire les modèles affichés sur /flash-septembre.",
+        "Ajoute, modifie ou retire les modèles affichés sur /journees-flashs.",
       ],
       title: ["Journées", "Flashs"],
     },
@@ -3891,7 +3891,7 @@ function SeptemberFlashsSection({
     <div className={styles.sectionStack}>
       <div className={styles.septemberAdminIntro}>
         <div>
-          <p className={styles.kicker}>Page privée · /flash-septembre</p>
+          <p className={styles.kicker}>Page privée · /journees-flashs</p>
           <h2>Gérer les modèles des Journées Flashs</h2>
           <p>Chaque ajout, modification ou suppression est enregistré et répercuté sur la page client.</p>
         </div>

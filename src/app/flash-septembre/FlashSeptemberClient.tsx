@@ -281,7 +281,7 @@ export default function FlashSeptemberClient({ items, filterOptions }: { items: 
       // The server-side session check remains the source of truth if storage is unavailable.
     }
 
-    window.location.assign("/flash-septembre?login=1");
+    window.location.assign("/journees-flashs?login=1");
   }
 
   function proceed() {
